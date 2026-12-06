@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frame Sketch Studio</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #15171c; --panel: #20232a; --panel2: #292d36;
+    --line: #3b404b; --text: #f2f4f8; --muted: #a5adbb; --accent: #8ab4ff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--text); font: 14px system-ui, sans-serif; }
+  button, select, input { font: inherit; }
+  button, select {
+    color: var(--text); background: var(--panel2); border: 1px solid var(--line);
+    border-radius: 7px; padding: 8px 10px;
+  }
+  button { cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  input[type="color"] { width: 38px; height: 34px; padding: 2px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel2); }
+  input[type="range"] { accent-color: var(--accent); width: 100px; }
+  input[type="number"] { width: 82px; padding: 7px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); }
+  label { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); }
+  header, footer { background: var(--panel); padding: 10px 14px; display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+  header { border-bottom: 1px solid var(--line); }
+  header strong { font-size: 16px; margin-right: 8px; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 12px; padding: 12px; }
+  #stage { min-height: 350px; height: min(67vh, 650px); display: grid; place-items: center; background: #101115; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  canvas#canvas { width: min(100%, 1000px); height: auto; max-height: 100%; aspect-ratio: 900 / 520; background: white; touch-action: none; cursor: crosshair; }
+  aside { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  aside h2 { font-size: 15px; margin: 2px 0 10px; }
+  aside section + section { border-top: 1px solid var(--line); margin-top: 15px; padding-top: 15px; }
+  aside p { color: var(--muted); line-height: 1.5; margin: 9px 0; }
+  .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  #audio { width: 100%; margin-top: 8px; }
+  footer { border-top: 1px solid var(--line); }
+  #frames { display: flex; gap: 8px; overflow-x: auto; padding: 8px 12px 14px; background: var(--bg); }
+  .frame { min-width: 104px; padding: 5px; border: 2px solid transparent; border-radius: 8px; background: var(--panel); cursor: pointer; }
+  .frame.active { border-color: var(--accent); }
+  .frame canvas { display: block; width: 90px; height: 52px; margin: 0 auto 4px; background: white; }
+  .frame small { display: block; text-align: center; color: var(--muted); }
+  #status { color: var(--muted); margin-left: auto; }
+  kbd { background: var(--panel2); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; color: var(--text); }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; } #stage { height: 50vh; } }
+</style>
+</head>
+<body>
+<header>
+  <strong>✏️ Frame Sketch Studio</strong>
+  <label>Color <input id="color" type="color" value="#202020"></label>
+  <label>Tool
+    <select id="tool">
+      <option value="pen">Pen</option>
+      <option value="ellipse">Oval / Circle</option>
+      <option value="rect">Rectangle / Square</option>
+      <option value="eraser">Eraser</option>
+    </select>
+  </label>
+  <label><input id="hollow" type="checkbox"> Hollow</label>
+  <label>Size <input id="size" type="range" min="1" max="40" value="4"><span id="sizeValue">4</span></label>
+  <button id="undo" title="Ctrl/Cmd+Z">↶ Undo</button>
+  <button id="redo" title="Ctrl/Cmd+Y">↷ Redo</button>
+</header>
+
+<main>
+  <section id="stage"><canvas id="canvas" width="900" height="520"></canvas></section>
+  <aside>
+    <section>
+      <h2>Frame settings</h2>
+      <div class="row">
+        <label>Duration <input id="duration" type="number" min="50" max="10000" step="50" value="200"> ms</label>
+      </div>
+      <p><label><input id="onion" type="checkbox"> Onion skin</label></p>
+      <p>Onion skin shows the previous frame faintly while you draw. Hold <kbd>Shift</kbd> while dragging to make a circle or square.</p>
+      <div class="row">
+        <button id="clear">Clear frame</button>
+        <button id="export">Export PNG</button>
+      </div>
+    </section>
+    <section>
+      <h2>Voice-over</h2>
+      <div class="row">
+        <button id="record">● Record</button>
+        <button id="stop" disabled>Stop</button>
+      </div>
+      <audio id="audio" controls hidden></audio>
+      <div class="row" style="margin-top:8px">
+        <button id="deleteAudio" disabled>Delete audio</button>
+      </div>
+      <p id="audioStatus">No voice-over recorded.</p>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <button id="addFrame">＋ Add frame</button>
+  <button id="deleteFrame">Delete frame</button>
+  <button id="play">▶ Play</button>
+  <button id="stopPlay" disabled>■ Stop</button>
+  <span id="status">Ready</span>
+</footer>
+<div id="frames"></div>
+
+<script>
+const canvas = document.querySelector("#canvas");
+const ctx = canvas.getContext("2d");
+const $ = id => document.getElementById(id);
+const framesEl = $("frames");
+const colorInput = $("color"), toolInput = $("tool"), hollowInput = $("hollow");
+const sizeInput = $("size"), durationInput = $("duration");
+
+function makeBlank() {
+  const c = document.createElement("canvas");
+  c.width = canvas.width; c.height = canvas.height;
+  const x = c.getContext("2d");
+  x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+  return { image: c.toDataURL(), duration: 200 };
+}
+let frames = [makeBlank()];
+let current = 0, drawing = false, start = null, baseImage = null;
+let undoStack = [], redoStack = [], playback = null, audioUrl = null;
+
+function saveCurrent() {
+  if (!playback) {
+    frames[current].image = canvas.toDataURL();
+    frames[current].duration = Math.max(50, Number(durationInput.value) || 200);
+  }
+}
+function drawImageData(data, done) {
+  const img = new Image();
+  img.onload = () => { ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.drawImage(img, 0, 0); if (done) done(); };
+  img.src = data;
+}
+function showFrame(index, save = true) {
+  if (save) saveCurrent();
+  current = index;
+  durationInput.value = frames[current].duration;
+  drawImageData(frames[current].image, () => {
+    if ($("onion").checked && current > 0) {
+      const ghost = new Image();
+      ghost.onload = () => {
+        ctx.save(); ctx.globalAlpha = 0.18; ctx.drawImage(ghost, 0, 0); ctx.restore();
+      };
+      ghost.src = frames[current - 1].image;
+    }
+  });
+  renderFrames();
+}
+function renderFrames() {
+  framesEl.replaceChildren();
+  frames.forEach((frame, i) => {
+    const box = document.createElement("div");
+    box.className = "frame" + (i === current ? " active" : "");
+    const thumb = document.createElement("canvas");
+    thumb.width = 180; thumb.height = 104;
+    const tctx = thumb.getContext("2d"), img = new Image();
+    img.onload = () => tctx.drawImage(img, 0, 0, thumb.width, thumb.height);
+    img.src = frame.image;
+    const label = document.createElement("small");
+    label.textContent = `Frame ${i + 1} · ${frame.duration} ms`;
+    box.append(thumb, label);
+    box.onclick = () => { if (!playback) showFrame(i); };
+    framesEl.append(box);
+  });
+}
+function point(e) {
+  const r = canvas.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * canvas.width / r.width, y: (e.clientY - r.top) * canvas.height / r.height };
+}
+function remember() {
+  undoStack.push(canvas.toDataURL());
+  if (undoStack.length > 40) undoStack.shift();
+  redoStack = [];
+  $("undo").disabled = false; $("redo").disabled = true;
+}
+function restore(data, stackFrom, stackTo) {
+  if (!stackFrom.length) return;
+  stackTo.push(canvas.toDataURL());
+  drawImageData(stackFrom.pop(), () => { saveCurrent(); renderFrames(); });
+}
+function constrainPoint(a, b, shift) {
+  if (!shift) return b;
+  const side = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y));
+  return { x: a.x + Math.sign(b.x - a.x || 1) * side, y: a.y + Math.sign(b.y - a.y || 1) * side };
+}
+function shape(a, b) {
+  ctx.beginPath();
+  ctx.lineWidth = Number(sizeInput.value);
+  ctx.strokeStyle = colorInput.value;
+  ctx.fillStyle = colorInput.value;
+  if (toolInput.value === "ellipse") {
+    ctx.ellipse((a.x+b.x)/2, (a.y+b.y)/2, Math.abs(b.x-a.x)/2, Math.abs(b.y-a.y)/2, 0, 0, Math.PI*2);
+  } else {
+    ctx.rect(a.x, a.y, b.x-a.x, b.y-a.y);
+  }
+  hollowInput.checked ? ctx.stroke() : ctx.fill();
+}
+canvas.addEventListener("pointerdown", e => {
+  if (playback) return;
+  canvas.setPointerCapture(e.pointerId);
+  remember(); drawing = true; start = point(e);
+  if (toolInput.value === "ellipse" || toolInput.value === "rect") baseImage = canvas.toDataURL();
+  else {
+    ctx.beginPath(); ctx.moveTo(start.x, start.y);
+  }
+});
+canvas.addEventListener("pointermove", e => {
+  if (!drawing) return;
+  const p = point(e);
+  if (toolInput.value === "pen" || toolInput.value === "eraser") {
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.lineWidth = Number(sizeInput.value);
+    ctx.strokeStyle = toolInput.value === "eraser" ? "#fff" : colorInput.value;
+    ctx.lineTo(p.x, p.y); ctx.stroke();
+  } else {
+    const end = constrainPoint(start, p, e.shiftKey);
+    drawImageData(baseImage, () => shape(start, end));
+  }
+});
+canvas.addEventListener("pointerup", e => {
+  if (!drawing) return;
+  if (toolInput.value === "ellipse" || toolInput.value === "rect") shape(start, constrainPoint(start, point(e), e.shiftKey));
+  drawing = false; saveCurrent(); renderFrames();
+});
+sizeInput.oninput = () => $("sizeValue").textContent = sizeInput.value;
+durationInput.onchange = () => { saveCurrent(); renderFrames(); };
+$("onion").onchange = () => showFrame(current, false);
+
+$("undo").onclick = () => restore(null, undoStack, redoStack);
+$("redo").onclick = () => restore(null, redoStack, undoStack);
+$("clear").onclick = () => {
+  remember(); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  saveCurrent(); renderFrames();
+};
+$("addFrame").onclick = () => {
+  stopPlayback(); saveCurrent();
+  const next = { image: frames[current].image, duration: frames[current].duration };
+  frames.splice(current + 1, 0, next); showFrame(current + 1, false);
+};
+$("deleteFrame").onclick = () => {
+  if (frames.length <= 1) return;
+  stopPlayback(); frames.splice(current, 1);
+  showFrame(Math.min(current, frames.length - 1), false);
+};
+$("export").onclick = () => {
+  saveCurrent();
+  const a = document.createElement("a");
+  a.download = `frame-${current + 1}.png`; a.href = frames[current].image; a.click();
+};
+
+function stopPlayback() {
+  if (playback) clearTimeout(playback);
+  playback = null;
+  $("play").disabled = false; $("stopPlay").disabled = true;
+}
+$("play").onclick = () => {
+  saveCurrent();
+  $("play").disabled = true; $("stopPlay").disabled = false;
+  let i = 0;
+  const step = () => {
+    if (!playback && i !== 0) return;
+    current = i;
+    drawImageData(frames[i].image);
+    $("status").textContent = `Playing frame ${i + 1}`;
+    playback = setTimeout(() => { i = (i + 1) % frames.length; step(); }, frames[i].duration);
+  };
+  playback = true; step();
+};
+$("stopPlay").onclick = () => {
+  stopPlayback(); showFrame(current, false); $("status").textContent = "Stopped";
+};
+
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") { e.preventDefault(); $("undo").click(); }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") { e.preventDefault(); $("redo").click(); }
+  if (e.key === "Escape") stopPlayback();
+});
+
+// Voice-over recording
+$("record").onclick = async () => {
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+    $("audioStatus").textContent = "Recording is not supported in this browser."; return;
+  }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const recorder = new MediaRecorder(stream), chunks = [];
+    recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    recorder.onstop = () => {
+      stream.getTracks().forEach(t => t.stop());
+      if (audioUrl) URL.revokeObjectURL(audioUrl);
+      audioUrl = URL.createObjectURL(new Blob(chunks, { type: recorder.mimeType || "audio/webm" }));
+      $("audio").src = audioUrl; $("audio").hidden = false;
+      $("deleteAudio").disabled = false;
+      $("audioStatus").textContent = "Voice-over recorded.";
+      $("record").disabled = false; $("stop").disabled = true;
+    };
+    recorder.start();
+    $("record").disabled = true; $("stop").disabled = false;
+    $("audioStatus").textContent = "Recording…";
+    $("stop").onclick = () => { if (recorder.state === "recording") recorder.stop(); };
+  } catch {
+    $("audioStatus").textContent = "Microphone access was not granted.";
+  }
+};
+$("deleteAudio").onclick = () => {
+  $("audio").pause(); $("audio").removeAttribute("src"); $("audio").hidden = true;
+  if (audioUrl) URL.revokeObjectURL(audioUrl);
+  audioUrl = null; $("deleteAudio").disabled = true;
+  $("audioStatus").textContent = "No voice-over recorded.";
+};
+
+showFrame(0, false);
+$("undo").disabled = true; $("redo").disabled = true;
+</script>
+</body>
+</html>
