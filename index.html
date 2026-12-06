@@ -17,106 +17,292 @@
     --green-dark: #347746;
     --shadow: 0 3px 14px #243c2b0b;
   }
+
   * { box-sizing: border-box; }
-  body { margin: 0; color: var(--text); background: var(--bg); font: 13px/1.4 system-ui, sans-serif; }
-  button, input, select { font: inherit; color: inherit; }
-  button, select {
-    border: 1px solid var(--line); border-radius: 7px;
-    background: white; padding: 7px 10px;
+
+  body {
+    margin: 0;
+    color: var(--text);
+    background: var(--bg);
+    font: 13px/1.4 system-ui, sans-serif;
   }
-  button { cursor: pointer; transition: .14s; }
-  button:hover:not(:disabled) { border-color: var(--green); background: #f0f8f1; }
-  button:disabled { opacity: .45; cursor: not-allowed; }
-  input[type="color"] { width: 34px; height: 32px; padding: 2px; border: 1px solid var(--line); border-radius: 7px; background: white; }
+
+  button, input, select {
+    font: inherit;
+    color: inherit;
+  }
+
+  button, select {
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: white;
+    padding: 7px 10px;
+  }
+
+  button {
+    cursor: pointer;
+    transition: .14s;
+  }
+
+  button:hover:not(:disabled) {
+    border-color: var(--green);
+    background: #f0f8f1;
+  }
+
+  button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+  }
+
+  input[type="color"] {
+    width: 34px;
+    height: 32px;
+    padding: 2px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: white;
+  }
+
   input[type="range"] { accent-color: var(--green-dark); }
-  input[type="number"] { width: 76px; padding: 6px 7px; border: 1px solid var(--line); border-radius: 6px; background: white; }
-  input:focus-visible, button:focus-visible, select:focus-visible { outline: 3px solid #63aa7240; outline-offset: 1px; }
+
+  input[type="number"] {
+    width: 76px;
+    padding: 6px 7px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: white;
+  }
+
+  input:focus-visible, button:focus-visible, select:focus-visible {
+    outline: 3px solid #63aa7240;
+    outline-offset: 1px;
+  }
 
   .topbar {
-    height: 54px; display: flex; align-items: center; gap: 12px;
-    padding: 0 16px; background: white; border-bottom: 1px solid var(--line);
+    height: 54px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    background: white;
+    border-bottom: 1px solid var(--line);
   }
-  .brand { font-size: 16px; font-weight: 750; color: var(--green-dark); white-space: nowrap; }
+
+  .brand {
+    font-size: 16px;
+    font-weight: 750;
+    color: var(--green-dark);
+    white-space: nowrap;
+  }
+
   .brand span { margin-right: 5px; }
   .top-actions { margin-left: auto; display: flex; gap: 7px; }
 
   .workspace {
-    height: calc(100vh - 54px); min-height: 570px;
-    display: grid; grid-template-columns: 54px minmax(300px,1fr) 250px;
-    grid-template-rows: minmax(300px,1fr) 205px; gap: 10px; padding: 10px;
+    height: calc(100vh - 54px);
+    min-height: 570px;
+    display: grid;
+    grid-template-columns: 54px minmax(300px, 1fr) 250px;
+    grid-template-rows: minmax(300px, 1fr) 205px;
+    gap: 10px;
+    padding: 10px;
   }
-  .tools, .properties, .timeline, .stage-wrap {
-    background: var(--panel); border: 1px solid var(--line);
-    border-radius: 10px; box-shadow: var(--shadow);
-  }
-  .tools {
-    grid-row: 1 / 3; display: flex; flex-direction: column;
-    align-items: center; gap: 6px; padding: 8px 5px;
-  }
-  .tool {
-    width: 40px; height: 40px; padding: 0; font-size: 17px;
-    display: grid; place-items: center; background: transparent;
-  }
-  .tool.active { background: #e6f3e8; border-color: #a6d3ae; color: var(--green-dark); }
-  .tool-sep { width: 28px; border-top: 1px solid var(--line); margin: 4px 0; }
 
-  .stage-wrap { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
-  .stagebar {
-    min-height: 39px; padding: 5px 10px; border-bottom: 1px solid var(--line);
-    display: flex; align-items: center; gap: 9px; color: var(--muted);
+  .tools, .properties, .timeline, .stage-wrap {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
   }
+
+  .tools {
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 5px;
+  }
+
+  .tool {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    font-size: 17px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+  }
+
+  .tool.active {
+    background: #e6f3e8;
+    border-color: #a6d3ae;
+    color: var(--green-dark);
+  }
+
+  .tool-sep {
+    width: 28px;
+    border-top: 1px solid var(--line);
+    margin: 4px 0;
+  }
+
+  .stage-wrap {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stagebar {
+    min-height: 39px;
+    padding: 5px 10px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--muted);
+  }
+
   .stagebar button { padding: 5px 8px; }
   .stagebar .spacer { flex: 1; }
+
   #stage {
-    min-height: 0; flex: 1; display: grid; place-items: center;
-    overflow: hidden; position: relative; padding: 14px;
+    min-height: 0;
+    flex: 1;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    position: relative;
+    padding: 14px;
     background-color: #e8ede8;
-    background-image: linear-gradient(45deg,#dce4dc 25%,transparent 25%),
+    background-image:
+      linear-gradient(45deg,#dce4dc 25%,transparent 25%),
       linear-gradient(-45deg,#dce4dc 25%,transparent 25%),
       linear-gradient(45deg,transparent 75%,#dce4dc 75%),
       linear-gradient(-45deg,transparent 75%,#dce4dc 75%);
     background-size: 20px 20px;
     background-position: 0 0,0 10px,10px -10px,-10px 0;
   }
-  #canvas, #overlay {
-    position: absolute; width: min(92%, 1000px); height: auto;
-    max-height: 92%; aspect-ratio: 900 / 520;
-  }
-  #canvas {
-    background: white; box-shadow: 0 8px 28px #263b2b24;
-    touch-action: none; cursor: crosshair;
-  }
-  #overlay { pointer-events: none; }
 
-  .properties { overflow-y: auto; padding: 13px; }
-  .properties h2 { margin: 0 0 12px; font-size: 14px; }
-  .group { border-top: 1px solid var(--line); padding: 12px 0; }
-  .group:first-of-type { border-top: 0; padding-top: 0; }
-  .group-title {
-    color: var(--green-dark); font-size: 11px; font-weight: 750;
-    text-transform: uppercase; letter-spacing: .07em; margin-bottom: 9px;
+  #canvas, #overlay, #preview {
+    position: absolute;
+    width: min(92%, 1000px);
+    height: auto;
+    max-height: 92%;
+    aspect-ratio: 900 / 520;
   }
-  .prop { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; }
+
+  #canvas {
+    z-index: 1;
+    background: white;
+    box-shadow: 0 8px 28px #263b2b24;
+    touch-action: none;
+    cursor: crosshair;
+  }
+
+  #overlay {
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  #preview {
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .properties {
+    overflow-y: auto;
+    padding: 13px;
+  }
+
+  .properties h2 { margin: 0 0 12px; font-size: 14px; }
+
+  .group {
+    border-top: 1px solid var(--line);
+    padding: 12px 0;
+  }
+
+  .group:first-of-type {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .group-title {
+    color: var(--green-dark);
+    font-size: 11px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    margin-bottom: 9px;
+  }
+
+  .prop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 8px 0;
+  }
+
   .prop > label:first-child { color: var(--muted); }
   .prop input[type="range"] { width: 105px; }
   .check { display: flex; gap: 7px; align-items: center; color: var(--muted); }
   .hint { color: var(--muted); font-size: 11px; margin: 6px 0 0; }
-  .timeline { grid-column: 2 / 4; min-width: 0; display: flex; flex-direction: column; }
-  .timeline-head {
-    min-height: 44px; padding: 6px 10px; display: flex; align-items: center;
-    gap: 7px; border-bottom: 1px solid var(--line);
+
+  .timeline {
+    grid-column: 2 / 4;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
   }
+
+  .timeline-head {
+    min-height: 44px;
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border-bottom: 1px solid var(--line);
+  }
+
   .timeline-head strong { margin-right: auto; }
   .timeline-head button { padding: 6px 9px; }
-  #frames { display: flex; gap: 9px; overflow: auto; padding: 12px; align-items: flex-start; }
-  .frame {
-    flex: 0 0 124px; padding: 6px; border: 2px solid transparent;
-    border-radius: 8px; background: var(--soft); cursor: pointer;
+
+  #frames {
+    display: flex;
+    gap: 9px;
+    overflow: auto;
+    padding: 12px;
+    align-items: flex-start;
   }
+
+  .frame {
+    flex: 0 0 124px;
+    padding: 6px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    background: var(--soft);
+    cursor: pointer;
+  }
+
   .frame:hover { border-color: #c2ddc7; }
   .frame.active { border-color: var(--green-dark); background: #edf7ee; }
-  .frame canvas { display: block; width: 108px; height: 62px; background: white; border: 1px solid var(--line); }
-  .frame small { display: block; text-align: center; margin-top: 5px; color: var(--muted); }
+
+  .frame canvas {
+    display: block;
+    width: 108px;
+    height: 62px;
+    background: white;
+    border: 1px solid var(--line);
+  }
+
+  .frame small {
+    display: block;
+    text-align: center;
+    margin-top: 5px;
+    color: var(--muted);
+  }
+
   .audio-row { display: flex; gap: 6px; flex-wrap: wrap; }
   #audio { width: 100%; margin-top: 8px; }
   #audioStatus, #status { color: var(--muted); }
@@ -124,20 +310,31 @@
   .recording { color: #b64444 !important; }
 
   @media (max-width: 850px) {
-    .workspace { grid-template-columns: 48px minmax(250px,1fr); grid-template-rows: minmax(300px,1fr) 190px auto; }
+    .workspace {
+      grid-template-columns: 48px minmax(250px, 1fr);
+      grid-template-rows: minmax(300px, 1fr) 190px auto;
+    }
+
     .tools { grid-row: 1 / 4; }
     .properties { grid-column: 2; grid-row: 3; }
     .timeline { grid-column: 2; grid-row: 2; }
     .topbar { padding: 0 9px; }
   }
+
   @media (max-width: 540px) {
-    .workspace { height: auto; min-height: calc(100vh - 54px); grid-template-rows: 52vh 185px auto; }
+    .workspace {
+      height: auto;
+      min-height: calc(100vh - 54px);
+      grid-template-rows: 52vh 185px auto;
+    }
+
     .properties { max-height: 360px; }
     .timeline-head { flex-wrap: wrap; }
   }
 </style>
 </head>
 <body>
+
 <header class="topbar">
   <div class="brand"><span>🍃</span>Goonsuke Sketch</div>
   <div class="top-actions">
@@ -170,6 +367,7 @@
     <div id="stage">
       <canvas id="canvas" width="900" height="520"></canvas>
       <canvas id="overlay" width="900" height="520"></canvas>
+      <canvas id="preview" width="900" height="520"></canvas>
     </div>
   </section>
 
@@ -178,8 +376,14 @@
 
     <section class="group">
       <div class="group-title">Tool</div>
-      <div class="prop"><label for="color">Color</label><input id="color" type="color" value="#202020"></div>
-      <div class="prop"><label for="size">Stroke size</label><input id="size" type="range" min="1" max="40" value="4"></div>
+      <div class="prop">
+        <label for="color">Color</label>
+        <input id="color" type="color" value="#202020">
+      </div>
+      <div class="prop">
+        <label for="size">Stroke size</label>
+        <input id="size" type="range" min="1" max="40" value="4">
+      </div>
       <div class="prop"><span></span><span id="sizeValue">4 px</span></div>
       <label class="check"><input id="hollow" type="checkbox"> Hollow shapes</label>
       <p class="hint">Hold Shift while drawing to constrain circles and squares.</p>
@@ -197,10 +401,22 @@
     <section class="group">
       <div class="group-title">Onion skin</div>
       <label class="check"><input id="onion" type="checkbox"> Show onion skin</label>
-      <div class="prop"><label for="onionRange">Frames each side</label><input id="onionRange" type="number" min="1" max="5" value="1"></div>
-      <div class="prop"><label for="onionOpacity">Opacity</label><input id="onionOpacity" type="range" min="5" max="80" value="22"></div>
-      <div class="prop"><label for="prevTint">Previous tint</label><input id="prevTint" type="color" value="#ef5555"></div>
-      <div class="prop"><label for="nextTint">Next tint</label><input id="nextTint" type="color" value="#477be8"></div>
+      <div class="prop">
+        <label for="onionRange">Frames each side</label>
+        <input id="onionRange" type="number" min="1" max="5" value="1">
+      </div>
+      <div class="prop">
+        <label for="onionOpacity">Opacity</label>
+        <input id="onionOpacity" type="range" min="5" max="80" value="22">
+      </div>
+      <div class="prop">
+        <label for="prevTint">Previous tint</label>
+        <input id="prevTint" type="color" value="#ef5555">
+      </div>
+      <div class="prop">
+        <label for="nextTint">Next tint</label>
+        <input id="nextTint" type="color" value="#477be8">
+      </div>
       <p class="hint">Previous frames appear red; following frames appear blue. Onion skin is only a preview.</p>
     </section>
 
@@ -232,10 +448,13 @@
 
 <script>
 const $ = id => document.getElementById(id);
+
 const canvas = $("canvas");
 const ctx = canvas.getContext("2d");
 const overlay = $("overlay");
 const octx = overlay.getContext("2d");
+const preview = $("preview");
+const pctx = preview.getContext("2d");
 
 const colorInput = $("color");
 const sizeInput = $("size");
@@ -246,22 +465,23 @@ let frames = [];
 let current = 0;
 let drawing = false;
 let startPoint = null;
-let shapeBase = null;
 let undoStack = [];
 let redoStack = [];
 let playbackTimer = null;
 let isPlaying = false;
 let audioUrl = null;
 let zoom = 1;
-let drawVersion = 0;
+let renderVersion = 0;
 
 function blankFrame() {
   const c = document.createElement("canvas");
   c.width = canvas.width;
   c.height = canvas.height;
+
   const cctx = c.getContext("2d");
   cctx.fillStyle = "#fff";
   cctx.fillRect(0, 0, c.width, c.height);
+
   return { image: c.toDataURL("image/png"), duration: 200 };
 }
 
@@ -278,6 +498,7 @@ function loadImage(src) {
 
 function saveFrame() {
   if (isPlaying || !frames[current]) return;
+
   frames[current].image = canvas.toDataURL("image/png");
   frames[current].duration = Math.max(
     50,
@@ -303,8 +524,8 @@ function tintImage(target, img, color, alpha) {
       pixels.data[i + 2] * 0.114
     ) / 255;
 
-    // Make white and near-white areas transparent; retain the drawing as tinted ink.
     const inkOpacity = Math.max(0, Math.min(1, (1 - brightness) * 2.5));
+
     pixels.data[i] = rgb[0];
     pixels.data[i + 1] = rgb[1];
     pixels.data[i + 2] = rgb[2];
@@ -319,17 +540,18 @@ function tintImage(target, img, color, alpha) {
 }
 
 async function drawFrame(index, showOnion = true) {
-  const version = ++drawVersion;
+  const version = ++renderVersion;
   const frame = frames[index];
   if (!frame) return;
 
   try {
     const img = await loadImage(frame.image);
-    if (version !== drawVersion) return;
+    if (version !== renderVersion) return;
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(img, 0, 0);
     octx.clearRect(0, 0, overlay.width, overlay.height);
+    pctx.clearRect(0, 0, preview.width, preview.height);
 
     if (!showOnion || !$("onion").checked || isPlaying) return;
 
@@ -338,16 +560,18 @@ async function drawFrame(index, showOnion = true) {
 
     for (let distance = range; distance >= 1; distance--) {
       const previous = frames[index - distance];
+
       if (previous) {
         const ghost = await loadImage(previous.image);
-        if (version !== drawVersion) return;
+        if (version !== renderVersion) return;
         tintImage(octx, ghost, $("prevTint").value, alpha / distance);
       }
 
       const next = frames[index + distance];
+
       if (next) {
         const ghost = await loadImage(next.image);
-        if (version !== drawVersion) return;
+        if (version !== renderVersion) return;
         tintImage(octx, ghost, $("nextTint").value, alpha / distance);
       }
     }
@@ -358,9 +582,11 @@ async function drawFrame(index, showOnion = true) {
 
 function showFrame(index, saveBefore = true) {
   if (saveBefore) saveFrame();
+
   current = Math.max(0, Math.min(index, frames.length - 1));
   durationInput.value = frames[current].duration;
   $("stageLabel").textContent = `Frame ${current + 1}`;
+
   drawFrame(current);
   renderFrames();
 }
@@ -383,8 +609,12 @@ function renderFrames() {
 
     const caption = document.createElement("small");
     caption.textContent = `${i + 1} · ${frame.duration} ms`;
+
     box.append(thumb, caption);
-    box.onclick = () => { if (!isPlaying) showFrame(i); };
+    box.onclick = () => {
+      if (!isPlaying) showFrame(i);
+    };
+
     list.append(box);
   });
 }
@@ -397,6 +627,7 @@ function updateUndoButtons() {
 function snapshot() {
   undoStack.push(canvas.toDataURL("image/png"));
   if (undoStack.length > 50) undoStack.shift();
+
   redoStack = [];
   updateUndoButtons();
 }
@@ -418,24 +649,29 @@ function restoreStack(from, to) {
 }
 
 function pointFromEvent(event) {
-  const r = canvas.getBoundingClientRect();
+  const rect = canvas.getBoundingClientRect();
+
   return {
-    x: (event.clientX - r.left) * canvas.width / r.width,
-    y: (event.clientY - r.top) * canvas.height / r.height
+    x: (event.clientX - rect.left) * canvas.width / rect.width,
+    y: (event.clientY - rect.top) * canvas.height / rect.height
   };
 }
 
-function constrainedPoint(a, b, shift) {
-  if (!shift) return b;
+function constrainedPoint(start, end, shift) {
+  if (!shift) return end;
 
-  const side = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y));
+  const side = Math.max(
+    Math.abs(end.x - start.x),
+    Math.abs(end.y - start.y)
+  );
+
   return {
-    x: a.x + Math.sign(b.x - a.x || 1) * side,
-    y: a.y + Math.sign(b.y - a.y || 1) * side
+    x: start.x + Math.sign(end.x - start.x || 1) * side,
+    y: start.y + Math.sign(end.y - start.y || 1) * side
   };
 }
 
-function drawShape(target, which, a, b) {
+function drawShape(target, shape, start, end) {
   target.beginPath();
   target.lineWidth = Number(sizeInput.value);
   target.lineCap = "round";
@@ -443,33 +679,44 @@ function drawShape(target, which, a, b) {
   target.strokeStyle = colorInput.value;
   target.fillStyle = colorInput.value;
 
-  if (which === "line") {
-    target.moveTo(a.x, a.y);
-    target.lineTo(b.x, b.y);
+  if (shape === "line") {
+    target.moveTo(start.x, start.y);
+    target.lineTo(end.x, end.y);
     target.stroke();
     return;
   }
 
-  if (which === "ellipse") {
+  if (shape === "ellipse") {
     target.ellipse(
-      (a.x + b.x) / 2,
-      (a.y + b.y) / 2,
-      Math.abs(b.x - a.x) / 2,
-      Math.abs(b.y - a.y) / 2,
+      (start.x + end.x) / 2,
+      (start.y + end.y) / 2,
+      Math.abs(end.x - start.x) / 2,
+      Math.abs(end.y - start.y) / 2,
       0, 0, Math.PI * 2
     );
   } else {
-    target.rect(a.x, a.y, b.x - a.x, b.y - a.y);
+    target.rect(
+      start.x,
+      start.y,
+      end.x - start.x,
+      end.y - start.y
+    );
   }
 
-  $("hollow").checked ? target.stroke() : target.fill();
+  if ($("hollow").checked) {
+    target.stroke();
+  } else {
+    target.fill();
+  }
 }
 
-function setTool(next) {
-  tool = next;
+function setTool(nextTool) {
+  tool = nextTool;
+
   document.querySelectorAll(".tool[data-tool]").forEach(button => {
     button.classList.toggle("active", button.dataset.tool === tool);
   });
+
   canvas.style.cursor = tool === "select" ? "default" : "crosshair";
 }
 
@@ -482,13 +729,11 @@ canvas.addEventListener("pointerdown", event => {
 
   canvas.setPointerCapture(event.pointerId);
   snapshot();
+
   drawing = true;
   startPoint = pointFromEvent(event);
 
-  if (["line", "ellipse", "rect"].includes(tool)) {
-    // Save the clean canvas once; every preview starts from this exact image.
-    shapeBase = ctx.getImageData(0, 0, canvas.width, canvas.height);
-  } else {
+  if (tool === "pen" || tool === "eraser") {
     ctx.beginPath();
     ctx.moveTo(startPoint.x, startPoint.y);
   }
@@ -512,10 +757,10 @@ canvas.addEventListener("pointermove", event => {
   if (["line", "ellipse", "rect"].includes(tool)) {
     const end = constrainedPoint(startPoint, point, event.shiftKey);
 
-    // Important: restore the base before drawing the next preview.
-    // This prevents circle/shape previews from accumulating.
-    ctx.putImageData(shapeBase, 0, 0);
-    drawShape(ctx, tool, startPoint, end);
+    // Clear only the preview canvas, then draw the current shape preview.
+    // The finished drawing and onion-skin canvases remain untouched.
+    pctx.clearRect(0, 0, preview.width, preview.height);
+    drawShape(pctx, tool, startPoint, end);
   }
 });
 
@@ -523,17 +768,22 @@ function finishDrawing(event) {
   if (!drawing) return;
 
   if (["line", "ellipse", "rect"].includes(tool)) {
-    const end = constrainedPoint(startPoint, pointFromEvent(event), event.shiftKey);
-    ctx.putImageData(shapeBase, 0, 0);
+    const end = constrainedPoint(
+      startPoint,
+      pointFromEvent(event),
+      event.shiftKey
+    );
+
+    // Clear the temporary preview and add exactly one final shape.
+    pctx.clearRect(0, 0, preview.width, preview.height);
     drawShape(ctx, tool, startPoint, end);
   }
 
   drawing = false;
-  shapeBase = null;
+  startPoint = null;
+
   saveFrame();
   renderFrames();
-
-  // Onion skin is kept separate from the drawing and redrawn after the stroke.
   drawFrame(current);
 }
 
@@ -544,7 +794,7 @@ $("size").oninput = () => {
   $("sizeValue").textContent = `${sizeInput.value} px`;
 };
 
-durationInput.onchange = () => {
+$("duration").onchange = () => {
   saveFrame();
   renderFrames();
 };
@@ -558,9 +808,11 @@ $("redo").onclick = () => restoreStack(redoStack, undoStack);
 
 $("clear").onclick = () => {
   if (isPlaying) return;
+
   snapshot();
   ctx.fillStyle = "#fff";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
+
   saveFrame();
   drawFrame(current);
   renderFrames();
@@ -568,6 +820,7 @@ $("clear").onclick = () => {
 
 function stopPlayback() {
   if (playbackTimer !== null) clearTimeout(playbackTimer);
+
   playbackTimer = null;
   isPlaying = false;
   $("play").disabled = false;
@@ -579,6 +832,7 @@ function addFrame(duplicate) {
   saveFrame();
 
   const source = duplicate ? frames[current] : blankFrame();
+
   frames.splice(current + 1, 0, {
     image: source.image,
     duration: source.duration
@@ -592,6 +846,7 @@ $("duplicateFrame").onclick = () => addFrame(true);
 
 $("deleteFrame").onclick = () => {
   if (frames.length <= 1) return;
+
   stopPlayback();
   frames.splice(current, 1);
   showFrame(Math.min(current, frames.length - 1), false);
@@ -599,6 +854,7 @@ $("deleteFrame").onclick = () => {
 
 $("export").onclick = () => {
   saveFrame();
+
   const link = document.createElement("a");
   link.download = `goonsuke-frame-${current + 1}.png`;
   link.href = frames[current].image;
@@ -643,40 +899,57 @@ $("stopPlay").onclick = () => {
 };
 
 document.addEventListener("keydown", event => {
-  const editing = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName);
+  const activeTag = document.activeElement?.tagName;
+  const editing = ["INPUT", "TEXTAREA", "SELECT"].includes(activeTag);
 
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {
     event.preventDefault();
     $("undo").click();
     return;
   }
+
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "y") {
     event.preventDefault();
     $("redo").click();
     return;
   }
+
   if (event.key === "Escape") stopPlayback();
   if (editing || event.ctrlKey || event.metaKey || event.altKey) return;
 
-  const shortcuts = { b: "pen", l: "line", o: "ellipse", r: "rect", e: "eraser", v: "select" };
-  if (shortcuts[event.key.toLowerCase()]) setTool(shortcuts[event.key.toLowerCase()]);
+  const shortcuts = {
+    b: "pen",
+    l: "line",
+    o: "ellipse",
+    r: "rect",
+    e: "eraser",
+    v: "select"
+  };
+
+  const nextTool = shortcuts[event.key.toLowerCase()];
+  if (nextTool) setTool(nextTool);
 });
 
 function setZoom(value) {
   zoom = Math.max(0.5, Math.min(1.5, value));
+
   const width = `min(${92 * zoom}%, ${1000 * zoom}px)`;
   canvas.style.width = width;
   overlay.style.width = width;
+  preview.style.width = width;
+
   $("zoomLabel").textContent = `${Math.round(zoom * 100)}%`;
 }
+
 $("zoomIn").onclick = () => setZoom(zoom + 0.1);
 $("zoomOut").onclick = () => setZoom(zoom - 0.1);
 $("fitStage").onclick = () => setZoom(1);
 
-// Microphone recording requires permission and a secure context (HTTPS or localhost).
+// Recording may require microphone permission and HTTPS or localhost.
 $("record").onclick = async () => {
   if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
-    $("audioStatus").textContent = "Recording is unavailable here. Try HTTPS or localhost.";
+    $("audioStatus").textContent =
+      "Recording is unavailable here. Try HTTPS or localhost.";
     return;
   }
 
@@ -693,6 +966,7 @@ $("record").onclick = async () => {
       stream.getTracks().forEach(track => track.stop());
 
       if (audioUrl) URL.revokeObjectURL(audioUrl);
+
       audioUrl = URL.createObjectURL(new Blob(chunks, {
         type: recorder.mimeType || "audio/webm"
       }));
